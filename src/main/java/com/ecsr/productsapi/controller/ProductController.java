@@ -2,10 +2,7 @@ package com.ecsr.productsapi.controller;
 
 import com.ecsr.productsapi.model.Product;
 import com.ecsr.productsapi.repository.ProductRepository;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -26,6 +23,11 @@ public class ProductController {
         product.setId(id);
         productRepository.save(product);
         return product;
+    }
+
+    @GetMapping("/{id}")
+    public Product getProductById(@PathVariable String id) {
+        return productRepository.findById(id).orElse(null);
     }
 
 }
