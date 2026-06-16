@@ -4,6 +4,7 @@ import com.ecsr.productsapi.model.Product;
 import com.ecsr.productsapi.repository.ProductRepository;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -36,9 +37,30 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public void deleteProductById(@PathVariable String id, @RequestBody Product product) {
+    public void updateProductById(@PathVariable String id, @RequestBody Product product) {
         product.setId(id);
         productRepository.save(product);
     }
+
+    @GetMapping
+    public List<Product> searchProducts(
+            @RequestParam(name = "name", required = false) String name,
+            @RequestParam(name = "price", required = false) Double price
+    ) {
+
+        if (name != null && !name.isEmpty() && price != null) {
+            return productRepository.findByNameAndPrice(name, price);
+        }
+
+        if (name != null && !name.isEmpty()) {
+            return productRepository.findByName(name);
+        }
+        if (price != null) {
+            return productRepository.findByPrice(price);
+        }
+
+        return productRepository.findAll();
+    }
+
 
 }
