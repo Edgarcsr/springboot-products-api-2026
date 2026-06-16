@@ -30,4 +30,15 @@ public class ProductController {
         return productRepository.findById(id).orElse(null);
     }
 
+    @DeleteMapping("/{id}")
+    public void deleteProductById(@PathVariable String id) {
+        productRepository.deleteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public void deleteProductById(@PathVariable String id, @RequestBody Product product) {
+        product.setId(id);
+        productRepository.save(product);
+    }
+
 }
